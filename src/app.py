@@ -1,5 +1,4 @@
 """Local server for the Supervisor Start demo."""
-import json
 import runpy
 from functools import partial
 from pathlib import Path
@@ -12,7 +11,11 @@ CATALOGUE = ROOT / "data/processed/lessons.json"
 class App(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/catalogue.json":
-            payload = CATALOGUE.read_bytes()
+            try:
+                payload = CATALOGUE.read_bytes()
+            except FileNotFoundError:
+                self.send_error(404)
+                return
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))

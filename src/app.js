@@ -1,20 +1,24 @@
 import { coreLessons, toolkitResources } from "./content.js";
+import { bindAccounts, restoreAccount, showLogin, signOut } from "./accounts.js";
 
 const view = document.querySelector("#view");
+const auth = document.querySelector("#auth");
+const header = document.querySelector(".app-header");
 const avatar = document.querySelector(".avatar");
 const nav = document.querySelector(".bottom-nav");
 const toast = document.querySelector(".toast");
+const celebration = document.querySelector("#celebration");
 const categories = [
   { id: "people", title: "People leadership", filter: "People", icon: "users-round" },
   { id: "operations", title: "Daily operations", filter: "Operations", icon: "layout-dashboard" },
   { id: "policy", title: "Policies & compliance", filter: "Compliance", icon: "shield-check" },
 ];
 const levels = [
-  { name: "Fabia", caption: "Your first drive with Skoda", image: "fabia.jpg" },
-  { name: "Scala", caption: "Navigating the space", image: "scala.jpg" },
-  { name: "Octavia", caption: "Understanding what’s under the hood", image: "octavia.jpg" },
-  { name: "Superb", caption: "Driving well in a premium car", image: "superb.jpg" },
-  { name: "Peaq", caption: "Driving like a pro racer!", image: "peaq.jpg" },
+  { name: "Fabia", caption: "Your first drive with Skoda", image: "fabia.jpg", reward: "Leather gloves", art: "gloves", tone: "leather" },
+  { name: "Scala", caption: "Navigating the space", image: "scala.jpg", reward: "Racing tyres", art: "tyre", tone: "rubber" },
+  { name: "Octavia", caption: "Understanding what’s under the hood", image: "octavia.jpg", reward: "Golden wheel", art: "wheel", tone: "gold" },
+  { name: "Superb", caption: "Driving well in a premium car", image: "superb.jpg", reward: "Platinum spoiler", art: "spoiler", tone: "platinum" },
+  { name: "Peaq", caption: "Driving like a pro racer!", image: "peaq.jpg", reward: "Diamond gear stick", art: "gear", tone: "diamond" },
 ];
 const leadership = [
   ["Start strong", "by discovering the people, tools, and values that help your team thrive."],
@@ -45,10 +49,12 @@ const oldTitles = {
   "Run your first one-to-one": "first-one-on-one",
   "Open the shift": "daily-huddle",
 };
-const savedValues = new Map();
+const unsavedValues = new Map();
 const expandedLevels = new Set();
 const toolkitState = { source: "all", query: "" };
-const storagePrefix = "supervisor.v2.";
+const featuredGuide = coreLessons.find(lesson => lesson.id === "first-90-days");
+const featuredLesson = coreLessons.find(lesson => lesson.id === "first-one-on-one");
+let account = null;
 let lessons = [...coreLessons];
 let lastRoute = "";
 let toastTimer;
@@ -60,33 +66,48 @@ const textWithEmphasis = text => escapeText(text).replace(/&lt;(\/?b)&gt;/g, "<$
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
 const categoryName = id => categories.find(category => category.id === id).title;
 const levelLabel = index => `${levels[index].name} · Level ${index + 1}`;
-const isComplete = lesson => readValue("complete." + lesson.id, false);
+const huntTaskKey = index => "hunt.task." + index;
+const accountStorageKey = key => `supervisor.user.${encodeURIComponent(account.email)}.${key}`;
+
+function isComplete(lesson) {
+  if (lesson.hunt) return lesson.hunt.every((_, index) => readValue(huntTaskKey(index), false));
+  return readValue("complete." + lesson.id, false) === true;
+}
 
 function readValue(key, fallback) {
+  const scoped = accountStorageKey(key);
+  if (unsavedValues.has(scoped)) return unsavedValues.get(scoped);
   try {
-    const value = localStorage.getItem(storagePrefix + key);
+    const value = localStorage.getItem(scoped);
     return value === null ? fallback : JSON.parse(value);
   } catch {
-    return savedValues.has(key) ? savedValues.get(key) : fallback;
+    return fallback;
   }
 }
 
 function saveValue(key, value) {
-  savedValues.set(key, value);
+  const scoped = accountStorageKey(key);
   try {
-    localStorage.setItem(storagePrefix + key, JSON.stringify(value));
+    localStorage.setItem(scoped, JSON.stringify(value));
+    unsavedValues.delete(scoped);
     return true;
   } catch {
+    unsavedValues.set(scoped, value);
     return false;
   }
 }
 
 function progress() {
-  const count = lessons.filter(isComplete).length;
-  const counts = levelModules.map(modules => modules.filter(isComplete).length);
+  const start = account.newToSkoda === "no" ? 1 : 0;
+  const required = lessons.filter(lesson => lesson.level === undefined || lesson.level >= start);
+  const count = required.filter(isComplete).length;
+  const counts = levelModules.map((modules, index) => index < start ? modules.length : modules.filter(isComplete).length);
   const completed = counts.map((count, index) => count === levelModules[index].length);
   const firstIncomplete = completed.indexOf(false);
-  return { count, counts, completed, current: firstIncomplete < 0 ? levels.length - 1 : firstIncomplete };
+  return {
+    count, counts, completed, required, start, allDone: firstIncomplete < 0,
+    current: firstIncomplete < 0 ? levels.length - 1 : firstIncomplete,
+  };
 }
 
 function heading(label, title, description = "") {
@@ -107,9 +128,9 @@ function lessonLink(lesson, from) {
 
 function lessonRow(lesson, from, state, { showLevel = true, module = false } = {}) {
   const locked = lesson.level > state.current;
-  const complete = isComplete(lesson);
+  const complete = lesson.level < state.start || isComplete(lesson);
   const href = lessonLink(lesson, from);
-  const label = `Level ${lesson.level + 1} · ${levels[lesson.level] && levels[lesson.level].name}`;
+  const label = lesson.level === undefined ? "" : `Level ${lesson.level + 1} · ${levels[lesson.level].name}`;
   const status = locked ? icon("lock") : complete ? icon("check") : "";
   const tile = module
     ? `<span class="module-dot${complete ? " done" : ""}">${status}</span>`
@@ -117,7 +138,7 @@ function lessonRow(lesson, from, state, { showLevel = true, module = false } = {
 
   return `<a class="lesson-row${locked ? " locked-row" : ""}" data-lesson="${lesson.id}" href="${href}">
     ${tile}<span class="row-copy"><strong>${escapeText(lesson.title)}</strong>
-    ${showLevel && lesson.level !== undefined ? `<span class="level-tag">${locked ? status : ""}${label}</span>` : ""}
+    ${showLevel && label ? `<span class="level-tag">${locked ? status : ""}${label}</span>` : ""}
     <small>${categoryName(lesson.category)} · ${lesson.duration}${complete ? ' · <span class="completion-label">Completed</span>' : ""}</small>
     </span><span class="row-arrow">${icon("chevron-right")}</span></a>`;
 }
@@ -126,21 +147,30 @@ function showHome(state) {
   const current = state.current;
   const remaining = levelModules[current].length - state.counts[current];
   const next = levels[current + 1];
-  const suffix = state.completed.every(Boolean) ? "All levels complete!"
+  const suffix = state.allDone ? "All levels complete!"
     : `${remaining} more to ${next ? "unlock " + next.name : "complete " + levels[current].name}`;
-  view.innerHTML = heading("Your leadership journey", "Welcome to<br>your next chapter.",
+  const nextLesson = coreLessons.find(lesson => lesson.level >= state.start && lesson.level <= current && !isComplete(lesson));
+  const journey = state.allDone
+    ? `<a class="journey-action done" href="#path">${icon("car")} You’re ready to take the wheel and lead with confidence at Škoda</a>`
+    : `<a class="journey-action" href="${lessonLink(nextLesson, "home")}">${state.count ? "Complete your journey" : "Start your journey"} ${icon("arrow-right")}</a>`;
+  const greeting = `Hi ${escapeText(account.name.split(/\s+/)[0])} · ${escapeText(account.team)}`;
+  view.innerHTML = heading(greeting, "Welcome to<br>your next chapter.",
     "The essentials you need to support your people, run the day, and make sound decisions.") + `
-    <a class="card progress-card" href="#progress">
-      <span class="progress-top"><strong>Your progress</strong><span class="badge">${levelLabel(current)}</span></span>
-      ${meter(state.count, lessons.length, "Lessons completed")}
-      <span class="progress-caption">${state.count} of ${lessons.length} lessons completed · ${suffix}</span>
-    </a>
+    <section class="card progress-card">
+      <a class="progress-open" href="#progress">
+        <span class="progress-top"><strong>Your progress</strong><span class="badge">${levelLabel(current)}</span></span>
+        ${meter(state.count, state.required.length, "Lessons completed")}
+        <span class="progress-caption">${state.count} of ${state.required.length} lessons completed · ${suffix}</span>
+      </a>
+      ${journey}
+    </section>
+    ${garage(state)}
     <article class="hero">
       <img src="assets/hero-supervisors.jpg" alt="Two supervisors discussing a tablet on a car assembly floor">
       <div class="hero-content">
-        <div class="eyebrow">Start here · 5 min read</div>
-        <h3>${coreLessons[0].title}</h3>
-        <a class="pill" href="${lessonLink(coreLessons[0], "home")}">Explore the guide ${icon("arrow-up-right")}</a>
+        <div class="eyebrow">Start here · ${featuredGuide.duration} read</div>
+        <h3>${featuredGuide.title}</h3>
+        <a class="pill" href="${lessonLink(featuredGuide, "home")}">Explore the guide ${icon("arrow-up-right")}</a>
       </div>
     </article>
     <div class="section-head"><h3>Explore the essentials</h3><a class="text-link" href="#learn">See all</a></div>
@@ -150,7 +180,7 @@ function showHome(state) {
       </a>`).join("")}
     </div>
     <div class="section-head"><h3>A good place to begin</h3></div>
-    ${lessonRow(coreLessons[2], "home", state, { showLevel: false })}`;
+    ${lessonRow(featuredLesson, "home", state, { showLevel: false })}`;
 }
 
 function showCatalogue(category, state) {
@@ -178,7 +208,8 @@ function leadershipCard(note) {
 function levelProgress(index, state) {
   const total = levelModules[index].length;
   const count = state.counts[index];
-  const label = index > state.current ? `Locked · finish ${levels[index - 1].name} first`
+  const label = index < state.start ? "Completed · Your first drive is already completed"
+    : index > state.current ? `Locked · finish ${levels[index - 1].name} first`
     : count === 0 ? `Not started · 0 / ${total} modules` : `${count} / ${total} modules completed`;
   return `<span class="level-label">${label}</span>${meter(count, total, `${levels[index].name} level progress`)}`;
 }
@@ -225,7 +256,14 @@ function showPath(route, state) {
         </li>`;
       }).join("")}</ul>
     </section>
+    ${garage(state)}
     <a class="pill browse" href="#learn">Browse learning ${icon("arrow-right")}</a>
+    <section class="card account-card" aria-label="Your account">
+      <div><h3>${escapeText(account.name)}</h3>
+        <small class="card-note">${escapeText(account.email)} · ${escapeText(account.team)} ·
+          ${state.start ? "Experienced at Škoda, starts at Level 2" : "New to Škoda"}</small></div>
+      <button class="pill" id="sign-out" type="button">Sign out</button>
+    </section>
     ${route === "profile" ? '<p class="profile-foot">the rubber duck has approved this message</p>' : ""}`;
 }
 
@@ -236,8 +274,91 @@ function referenceCard([name, title, description]) {
 function showContacts() {
   view.innerHTML = heading("People to turn to", "You're not leading alone.",
     "Use these prompts to find the right person in your organisation. Check your internal directory for current contact details.") +
-    contacts.map(referenceCard).join("");
+    contacts.map(referenceCard).join("") + `
+    <article class="card reference-card" id="facility-head" tabindex="-1">
+      <h3>${icon("building-2")} Facility head</h3>
+      <p>Show your cafeteria voucher code to collect your 100 points, a bag of coffee beans and merch. Also your contact for workplace, equipment and building questions.</p>
+    </article>`;
 }
+
+function rewardMedal(level, earned) {
+  return `<span class="reward-medal ${level.tone}${earned ? " earned" : ""}">${icon("badge-" + level.art)}</span>`;
+}
+
+function voucherMarkup() {
+  let code = readValue("voucher", "");
+  if (!code) {
+    code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
+    saveValue("voucher", code);
+  }
+  return `<div class="voucher">
+      <div><small>Škoda cafeteria</small><strong>100 points</strong><small>For ${escapeText(account.name)}</small></div>
+      <div><small>Voucher code</small><code aria-label="Voucher code ${code.split("").join(" ")}">${code.slice(0, 3)} ${code.slice(3)}</code></div>
+    </div>
+    <p class="voucher-gift">${icon("gift")} A bag of coffee beans and some merch is waiting for you</p>
+    <a class="pill browse facility-link" href="#contacts/facility">Contact your facility head</a>`;
+}
+
+function garage(state) {
+  const earned = state.completed.filter(Boolean).length;
+  return `<section class="card garage" aria-label="Your rewards">
+    <div class="progress-top"><h3>Your garage</h3><span class="badge">${earned} / ${levels.length} badges</span></div>
+    <div class="garage-grid">${levels.map((level, index) => {
+      const unlocked = state.completed[index];
+      const status = index < state.start ? "Completed" : unlocked ? "Earned" : level.name;
+      return `<button class="reward-button${unlocked ? " earned" : ""}" type="button" data-reward="${index}"
+        aria-label="${level.reward}, ${unlocked ? status.toLowerCase() : "not earned yet"}">
+        ${rewardMedal(level, unlocked)}<span><strong>${level.reward}</strong><small>${status}</small></span>
+      </button>`;
+    }).join("")}</div>
+    ${state.allDone ? voucherMarkup() : '<p class="card-note">Collect a car-part badge for every level. Finish the whole journey to unlock a 100-point cafeteria voucher.</p>'}
+  </section>`;
+}
+
+function positionCelebration() {
+  const phone = document.querySelector(".phone").getBoundingClientRect();
+  celebration.style.left = `${phone.left + phone.width / 2}px`;
+  celebration.style.top = `${phone.top + phone.height / 2}px`;
+}
+
+function openCelebration(reward, markup) {
+  celebration.dataset.owner = account.email;
+  celebration.dataset.reward = reward;
+  celebration.innerHTML = markup;
+  positionCelebration();
+  celebration.showModal();
+}
+
+function showCelebration(state) {
+  if (!account || celebration.open) return;
+  if (state.start > 0 && !readValue("celebrated.fabia-credit", false)) {
+    openCelebration("fabia-credit", `<h2 id="celebration-title">Level-1 already completed. Keep going!</h2>
+      <form method="dialog"><button class="auth-submit" autofocus>OK</button></form>`);
+    return;
+  }
+  const index = state.completed.findIndex((earned, index) => index >= state.start && earned && !readValue("celebrated." + index, false));
+  const final = index < 0 && state.allDone && !readValue("celebrated.journey", false);
+  if (index < 0 && !final) return;
+  const level = levels[index];
+  const markup = final
+    ? `<span class="reward-medal earned gold">${icon("gift")}</span><div class="eyebrow">Journey complete</div>
+      <h2 id="celebration-title">Mission accomplished!</h2><p class="subtext">All five badges in your garage. Here’s your 100-point cafeteria voucher.</p>
+      ${voucherMarkup()}<form method="dialog"><button class="auth-submit" autofocus>Close</button></form>`
+    : `${rewardMedal(level, true)}<div class="eyebrow">Level ${index + 1} · ${level.name} complete</div>
+      <h2 id="celebration-title">${level.reward} earned!</h2><p class="subtext">You finished every module in ${level.name}.</p>
+      <form method="dialog"><button class="auth-submit" autofocus>Keep going</button></form>`;
+  openCelebration(final ? "journey" : String(index), markup);
+}
+
+celebration.addEventListener("close", () => {
+  if (!account || account.email !== celebration.dataset.owner) return;
+  saveValue("celebrated." + celebration.dataset.reward, true);
+  showCelebration(progress());
+});
+celebration.addEventListener("click", event => {
+  if (event.target.closest(".facility-link")) celebration.close();
+});
+window.addEventListener("resize", () => { if (celebration.open) positionCelebration(); });
 
 function highlight(text, query) {
   const start = query ? text.toLowerCase().indexOf(query) : -1;
@@ -353,7 +474,8 @@ function bindQuiz(lesson) {
     button.classList.add(correct ? "correct" : "wrong");
 
     if (correct) answered.add(index);
-    if (answered.size === questions.length) saveValue("complete." + lesson.id, true);
+    const justCompleted = answered.size === questions.length && !isComplete(lesson);
+    if (justCompleted) saveValue("complete." + lesson.id, true);
 
     const retry = "Not quite. Try another answer.";
     if (multi) {
@@ -366,6 +488,7 @@ function bindQuiz(lesson) {
       feedback.textContent = correct ? "Exactly right. Lesson completed! Keep this in mind as you lead." : retry;
       feedback.classList.toggle("wrong", !correct);
     }
+    if (justCompleted) refreshLessonProgress();
   });
 }
 
@@ -438,11 +561,10 @@ function huntMarkup(lesson) {
   </section>`;
 }
 
-function bindHunt(lesson) {
+function bindHunt() {
   const tasks = [...view.querySelectorAll("[data-task]")];
-  const taskKey = task => `hunt.task.${task.dataset.task}`;
   function update() {
-    const count = tasks.filter(task => readValue(taskKey(task), false)).length;
+    const count = tasks.filter(task => readValue(huntTaskKey(task.dataset.task), false)).length;
     const total = tasks.length;
     const complete = count === total;
     view.querySelector(".hunt-count").textContent = `${count} / ${total}`;
@@ -451,13 +573,12 @@ function bindHunt(lesson) {
     [...track.children].forEach((segment, index) => segment.classList.toggle("done", index < count));
     view.querySelector(".hunt-message").textContent = complete ? "Hunt complete! Great work building your network."
       : count === 0 ? "Start with any task – order doesn’t matter." : `${total - count} to go. Keep exploring.`;
-    saveValue("complete." + lesson.id, complete);
   }
   tasks.forEach(task => {
     const toggle = task.querySelector(".task-check");
     const notes = task.querySelector("textarea");
     const feedback = task.querySelector(".hunt-saved");
-    const key = taskKey(task);
+    const key = huntTaskKey(task.dataset.task);
     const noteKey = `hunt.note.${task.dataset.task}`;
     let timer;
     toggle.setAttribute("aria-pressed", String(readValue(key, false)));
@@ -466,6 +587,7 @@ function bindHunt(lesson) {
       saveValue(key, checked);
       toggle.setAttribute("aria-pressed", String(checked));
       update();
+      refreshLessonProgress();
     });
     notes.value = readValue(noteKey, "");
     notes.addEventListener("input", () => {
@@ -475,6 +597,33 @@ function bindHunt(lesson) {
     });
   });
   update();
+}
+
+function upNext(lesson, from, state) {
+  const index = coreLessons.indexOf(lesson);
+  const ordered = [...coreLessons.slice(index + 1), ...coreLessons.slice(0, Math.max(index, 0))];
+  const next = ordered.find(candidate => candidate.level >= state.start && candidate.level <= state.current && !isComplete(candidate));
+  if (state.allDone) {
+    return `<section class="card up-next"><div class="eyebrow">Journey complete</div>
+      <h3>You’ve finished every module.</h3><p class="card-note">Your garage is full and your cafeteria voucher is waiting on Home.</p>
+      <a class="pill browse" href="#home">See my rewards ${icon("arrow-right")}</a></section>`;
+  }
+  if (!next) {
+    return `<section class="card up-next"><div class="eyebrow">Almost there</div>
+      <h3>Finish this module’s activity to move on.</h3>
+      <a class="pill browse" href="#path">View my path ${icon("arrow-right")}</a></section>`;
+  }
+  return `<section class="card up-next"><div class="eyebrow">Up next</div><h3>${escapeText(next.title)}</h3>
+    <p class="card-note">${levelLabel(next.level)} · ${next.duration}</p>
+    <a class="pill browse continue-learning" href="${lessonLink(next, from)}">Continue learning ${icon("arrow-right")}</a>
+    <a class="text-link" href="#path">View my path</a></section>`;
+}
+
+function refreshLessonProgress() {
+  const state = progress();
+  const next = view.querySelector("#lesson-next");
+  next.innerHTML = upNext(findLesson(next.dataset.currentLesson), next.dataset.origin, state);
+  showCelebration(state);
 }
 
 function showLesson(lesson, from) {
@@ -488,8 +637,9 @@ function showLesson(lesson, from) {
     ${checklistMarkup(lesson.checklist)}
     ${lesson.actions.length ? `<section class="detail-section"><h3>Put it into practice</h3>
       <ul class="action-list">${lesson.actions.map(action => `<li>${icon("circle-check")}<span>${textWithEmphasis(action)}</span></li>`).join("")}</ul></section>` : ""}
-    ${lesson.hunt ? huntMarkup(lesson) : quizMarkup(lesson)}`;
-  if (lesson.hunt) bindHunt(lesson);
+    ${lesson.hunt ? huntMarkup(lesson) : quizMarkup(lesson)}
+    <div id="lesson-next" data-current-lesson="${lesson.id}" data-origin="${from}">${upNext(lesson, from, progress())}</div>`;
+  if (lesson.hunt) bindHunt();
   else bindQuiz(lesson);
   if (lesson.checklist) bindChecklist(lesson);
 }
@@ -528,6 +678,7 @@ function backRoute(query) {
 }
 
 function render(focus = true) {
+  if (!account) return;
   const [route, query] = (location.hash.slice(1) || "home").split("?");
   const [page, item] = route.split("/");
   const state = progress();
@@ -555,6 +706,7 @@ function render(focus = true) {
     showHome(state);
   }
 
+  view.dataset.page = page;
   nav.querySelectorAll("a").forEach(link => {
     const selected = page === "profile" ? "path" : page;
     if (link.hash === "#" + selected) link.setAttribute("aria-current", "page");
@@ -565,15 +717,34 @@ function render(focus = true) {
 
   toast.textContent = "";
   view.scrollTop = 0;
-  if (focus) {
+  if (page === "contacts" && item === "facility") {
+    view.querySelector("#facility-head").focus();
+    view.querySelector("#facility-head").scrollIntoView({ block: "nearest" });
+  } else if (focus) {
     const target = page === "learn" && lastRoute.startsWith("learn") && route !== lastRoute
       ? view.querySelector('.filter[aria-current="true"]') : view;
     target.focus({ preventScroll: true });
   }
   lastRoute = route;
+  showCelebration(state);
 }
 
 view.addEventListener("click", event => {
+  if (event.target.closest("#sign-out")) {
+    signOut();
+    setAccount(null);
+    return;
+  }
+  const reward = event.target.closest("[data-reward]");
+  if (reward) {
+    const index = Number(reward.dataset.reward);
+    const level = levels[index];
+    const state = progress();
+    const message = index < state.start ? "Your first drive is already completed."
+      : state.completed[index] ? `Earned for finishing ${level.name}.` : `Unlocks when you finish ${level.name}.`;
+    showToast("gift", `<strong>${level.reward}.</strong> ${message}`);
+    return;
+  }
   const lessonLink = event.target.closest("[data-lesson]");
   if (lessonLink) {
     const lesson = findLesson(lessonLink.dataset.lesson);
@@ -626,29 +797,42 @@ async function loadTeamManual() {
   }
 }
 
-function migrateProgress() {
-  try {
-    if (readValue("migration", false)) return;
-    const titles = JSON.parse(localStorage.getItem("supervisor.completed.v1") || "[]");
-    if (Array.isArray(titles)) {
-      titles.forEach(title => {
-        if (typeof title !== "string") return;
-        const lesson = findLesson(title);
-        if (lesson) saveValue("complete." + lesson.id, true);
-      });
-    }
-    // Keep an imported lesson's earlier completion even when its source is absent.
-    if (Array.isArray(titles) && titles.includes(manualTitle)) saveValue("complete.team-manual", true);
-    saveValue("migration", true);
-  } catch {
-    // Invalid legacy data should never prevent the app from opening.
+function setAccount(profile, goHome = true) {
+  account = profile;
+  if (celebration.open) {
+    delete celebration.dataset.owner;
+    celebration.close();
+  }
+  expandedLevels.clear();
+  toolkitState.source = "all";
+  toolkitState.query = "";
+  auth.hidden = Boolean(account);
+  [view, header, nav].forEach(element => { element.hidden = !account; });
+  if (goHome) history.replaceState(null, "", "#home");
+  if (account) {
+    expandedLevels.add(progress().current);
+    render(goHome);
+  } else {
+    view.textContent = "";
+    toast.textContent = "";
+    showLogin();
+    if (goHome) auth.focus();
   }
 }
 
 async function start() {
-  await loadTeamManual();
-  migrateProgress();
-  render(false);
+  const catalogue = loadTeamManual();
+  bindAccounts(async profile => {
+    await catalogue;
+    setAccount(profile);
+  });
+  const restored = restoreAccount();
+  if (restored) {
+    auth.inert = true;
+    await catalogue;
+    setAccount(restored, false);
+    auth.inert = false;
+  }
   window.addEventListener("hashchange", () => render());
 }
 

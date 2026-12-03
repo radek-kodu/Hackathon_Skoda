@@ -20,7 +20,40 @@
       <p class="stage-note">Explore the interactive app preview</p>
     </aside>
     <div class="phone">
-      <header class="app-header">
+      <main id="auth" aria-labelledby="auth-title" tabindex="-1" inert>
+        <span class="auth-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers-3"></use></svg></span>
+        <div class="eyebrow">New Leader · Škoda</div>
+        <h2 id="auth-title">Welcome back.</h2>
+        <p id="auth-copy" class="subtext">Log in with your company email to continue your journey.</p>
+        <div class="auth-tabs" role="group" aria-label="Account options">
+          <button type="button" class="auth-tab" aria-pressed="true" data-auth-mode="login">Log in</button>
+          <button type="button" class="auth-tab" aria-pressed="false" data-auth-mode="register">Register</button>
+        </div>
+        <form id="login-form">
+          <label>Company email<input type="email" name="email" placeholder="name@example.test" autocomplete="username" required maxlength="120"></label>
+          <label>Password<input type="password" name="password" placeholder="Your password" autocomplete="current-password" required maxlength="128"></label>
+          <p class="auth-error" role="alert"></p>
+          <button type="submit" class="auth-submit">Log in</button>
+          <p class="auth-switch">New here? <button type="button" data-auth-mode="register">Create an account</button></p>
+        </form>
+        <form id="register-form" hidden>
+          <label>Name<input name="name" placeholder="First and last name" autocomplete="name" required maxlength="80"></label>
+          <label>Company email<input type="email" name="email" placeholder="name@example.test" autocomplete="username" required maxlength="120"></label>
+          <label>Password<input type="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+          <label>Team name<input name="team" placeholder="e.g. Assembly Demo Team" autocomplete="organization" required maxlength="80"></label>
+          <label>Are you new to Škoda?
+            <select name="newToSkoda" required aria-describedby="registration-hint">
+              <option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option>
+            </select>
+          </label>
+          <p id="registration-hint" class="auth-hint" aria-live="polite"></p>
+          <p class="auth-error" role="alert"></p>
+          <button type="submit" class="auth-submit">Create account</button>
+          <p class="auth-switch">Already registered? <button type="button" data-auth-mode="login">Log in</button></p>
+        </form>
+        <p class="auth-note"><strong>Prototype sign-in.</strong> Use a fictional name and team, an @example.test email and a demo password.</p>
+      </main>
+      <header class="app-header" hidden>
         <span class="brand">
           <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers-3"></use></svg></span>
           New Leader
@@ -29,14 +62,15 @@
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user-round"></use></svg>
         </a>
       </header>
-      <main id="view" tabindex="-1"></main>
+      <main id="view" tabindex="-1" hidden></main>
       <div class="toast" role="status"></div>
-      <nav class="bottom-nav" aria-label="Main navigation">
+      <nav class="bottom-nav" aria-label="Main navigation" hidden>
         <a href="#home"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg>Home</a>
         <a href="#path"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>My path</a>
         <a href="#contacts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#contact-round"></use></svg>Contacts</a>
         <a href="#toolkit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#briefcase-business"></use></svg>Toolkit</a>
       </nav>
+      <dialog id="celebration" aria-labelledby="celebration-title"></dialog>
     </div>
   </div>
 </body>

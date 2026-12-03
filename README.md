@@ -8,15 +8,23 @@ Open this folder (the one containing Makefile). Install Microsoft's Python exten
 
 ## Demo
 
-Run `cp -n .env.example .env` and `make run`. Open the printed local URL. Choose Explore the guide, try a Quick Check, and open My path. Correct answers count once per lesson in this browser. Three completions unlock Scala. Guest demo only.
+Run `make run` and open the printed local URL. Select **Register** and enter **Alex Demo**, **alex@example.test**, **demo-pass-123**, **Assembly Demo Team**, and **Yes**. After signing out from **My path**, use the same test email and password to log in. Register a second fictional account with **No** to test the Scala starting point and the one-time “Level-1 already completed. Keep going!” pop-up.
+
+On Home, select **Start your journey**, or open the learning library from **See all**. For new starters, complete the 90-day guide, Digital tools + AI, and the one-on-one lesson to unlock Scala. Finish all modules in each level to unlock the next one and add a badge to **Your garage**. The **Up next** card leads to the next available module. The final reward is a 100-point demo voucher and a shortcut to the Facility head card.
+
+A Quick Check counts once per lesson after all questions have been answered correctly. The scavenger hunt counts when all five tasks are checked. Progress, checklist selections, notes, badges and the voucher are stored per account in this browser. Guest progress from the earlier demo remains separate from the new profiles.
 
 ## Source documents
 
-Place unchanged Slack downloads in data/raw/. The pipeline can import the workshop preparation paragraph from Commentary - WS team manual.docx. Restart with make run, then choose See all on Home to open the imported lesson. Generated files stay local.
+Place the unchanged Slack download `Commentary - WS team manual.docx` in `data/raw/`. Run `make ingest` to rebuild `data/processed/lessons.json`, or let `make run` rebuild it at startup. Refresh the app, select **See all** on Home, and open **Get to know your team: prepare a team manual**. This additional People lesson counts toward the overall lesson total. The level gates use the nine Canva modules. Keep raw and generated files local.
 
 ## Implementation
 
-Python serves the generated catalogue and local HTML, CSS and JavaScript. The hero uses an alternative factory photograph from Unsplash (photo-1565043589221-1a6fd9ae45c7). The prototype runs without external requests. Toolkit groups without supplied resources show an empty state.
+The app uses local HTML, CSS, JavaScript and assets. Python serves those files and the generated catalogue. The hero image comes from the team's Canva prototype. The level thumbnails are the prototype's Pexels images (19847368, 29505931, 30918151, 19244016 and 15194847). The bundled DM Sans and Manrope fonts and Lucide icons have licence files in `src/assets/`. The original Unsplash factory photo is used as a fallback.
+
+The Toolkit has searchable quick references, demo entries for Škoda Space and links to public Škoda websites. Keep real intranet URLs and personal contact details out of the demo.
+
+The checkout uses browser-local demo accounts with salted password verifiers. Use synthetic `@example.test` addresses and dummy passwords. The registration handler can write the name, email, team, starting point and timestamp through Canva Code’s Data SDK when a Canva host supplies a connected sheet. `make run` keeps sign-ups on the device. The sheet payload excludes passwords and password verifiers.
 
 ## Working with Git
 

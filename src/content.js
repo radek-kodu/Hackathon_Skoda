@@ -26,52 +26,132 @@ export const coreLessons = [
     ]
   },
   {
-    "id": "onboard-new-hire",
-    "title": "Onboard a new hire",
-    "category": "people",
+    "id": "digital-tools",
+    "title": "Digital tools + AI",
+    "category": "operations",
     "level": 0,
-    "duration": "5 min",
-    "icon": "user-plus",
-    "intro": "A new hire is more than a filled vacancy. Who you bring in, and how you choose them, shapes your team’s performance and atmosphere for a long time.",
+    "duration": "8 min",
+    "icon": "bot",
+    "intro": "Knowing where to look saves you and your team hours every week. Three tools cover most of what a new leader needs: Škoda Space for information, ŠkoPilot for quick answers and AI help, and the HR apps for people admin.",
     "deck": {
-      "label": "Onboarding · New hire",
-      "title": "The value of a new hire for the team",
-      "lead": "It is not just about “filling a vacancy”, but also about the impact on team performance and team atmosphere.",
-      "groups": [
+      "label": "Onboarding · Digital tools + AI",
+      "title": "Your digital toolkit",
+      "lead": "Start in Škoda Space. Ask ŠkoPilot when you don’t know where something lives. Use the HR apps for anything about people, pay and shifts.",
+      "tools": [
         {
-          "h": "Filling a position",
-          "items": [
-            "Ensures business continuity (without overloading existing team members)",
-            "Maintains the quality of services and products"
+          "b": "Š",
+          "name": "Škoda Space",
+          "sub": "The intranet and gateway to everything",
+          "about": "The company’s employee portal: news, internal information, documents and links to the applications you use every day. Works on work computers and on mobile, including your own phone or tablet.",
+          "use": [
+            "Read company and plant news to share in your huddles",
+            "Find documents, policies and internal guidelines",
+            "Open your other apps (KOMPAS, eVýplatnice, HR Booking) from one place"
           ]
         },
         {
-          "h": "A new employee can bring",
-          "items": [
-            "New ideas, experience, and an outside-the-box perspective",
-            "The opportunity for more effective workload distribution (relieving senior employees, sharing routine tasks)"
+          "b": "AI",
+          "name": "ŠkoPilot",
+          "sub": "Škoda’s AI assistant, inside Škoda Space",
+          "about": "Ask questions in Czech or English and it finds internal information, contacts, forms, processes and locations, plus everyday info like canteen menus and commuting routes. It replaces the earlier IVA chatbot.",
+          "use": [
+            "<b>ŠkoPilot</b> – quick answers: “Who do I contact about…?”, “Where is the form for…?”",
+            "<b>ŠkoPilot Pro</b> – generative AI for working with content: drafting, summarising, building assistants",
+            "<b>ŠkoPilot Clip</b> – select any text in a Windows app to translate, summarise or rewrite it",
+            "Never paste personal data about team members or confidential information into AI tools beyond what company rules allow, and check AI answers before acting on them"
           ]
         },
         {
-          "h": "What happens when the position remains vacant",
-          "items": [
-            "Increased stress, more mistakes, and a poorer team atmosphere",
-            "Risk of further employee turnover caused by overload"
+          "b": "HR",
+          "name": "HR apps",
+          "sub": "Self-service for people, pay and shifts",
+          "about": "Most HR admin no longer needs a visit or a paper form. Point your team to the right app and they can sort it themselves.",
+          "use": [
+            "<b>KOMPAS</b> – HR self-service: organisation structure and internal jobs, personal and contact details, health-insurance changes, requests for social payments",
+            "<b>eVýplatnice</b> – electronic payslips (sign in faster with a passkey)",
+            "<b>eSměny</b> – view work schedules and shifts on mobile",
+            "<b>HR Booking</b> – book an appointment with HR through Škoda Space when it needs a person"
           ]
         }
       ],
-      "reco": "Think strategically: “Who does the team really need?” rather than “Who can I hire the fastest?”"
+      "reco": "Show each new team member these three tools in their first week. It’s the fastest way to make them independent.",
+      "note": "App names and features follow Škoda’s public employee news. What you can see depends on your role and permissions; your HR or IT team has the latest details."
     },
-    "actions": [],
+    "actions": [
+      "Bookmark Škoda Space on your phone and check the news before your daily huddle.",
+      "Try ŠkoPilot this week: ask it for one contact and one form you need.",
+      "Walk each new hire through KOMPAS, eVýplatnice and eSměny in their first days."
+    ],
     "questions": [
       {
-        "q": "What criteria should you use during candidate selection?",
+        "q": "A team member asks where they can see their payslip for last month. Where do you send them?",
         "answers": [
-          "Personal sympathy",
-          "Predefined assessment criteria",
-          "General performance during the interview"
+          "ŠkoPilot Clip",
+          "eVýplatnice",
+          "HR Booking"
         ],
-        "correct": 1
+        "correct": 1,
+        "why": "Payslips are electronic, in eVýplatnice. They can sign in quickly with a passkey."
+      },
+      {
+        "q": "You need the right contact for a facility issue in another hall, but you don’t know who handles it. What’s the fastest option?",
+        "answers": [
+          "Ask ŠkoPilot in Škoda Space",
+          "Open eSměny",
+          "Wait for the next team meeting"
+        ],
+        "correct": 0,
+        "why": "ŠkoPilot is built to find internal contacts, forms, processes and locations, in Czech or English."
+      },
+      {
+        "q": "A long German email arrives from a supplier and you need the gist in Czech before a meeting in 5 minutes.",
+        "answers": [
+          "KOMPAS",
+          "eVýplatnice",
+          "ŠkoPilot Clip: select the text, then translate or summarise"
+        ],
+        "correct": 2,
+        "why": "ŠkoPilot Clip works on selected text across Windows apps: translate, summarise or rewrite in seconds."
+      },
+      {
+        "q": "A new hire moved house and changed health insurance. Where do they update this?",
+        "answers": [
+          "KOMPAS HR self-service",
+          "ŠkoPilot Pro",
+          "eSměny"
+        ],
+        "correct": 0,
+        "why": "KOMPAS handles personal and contact details, health-insurance changes and requests for social payments."
+      },
+      {
+        "q": "Someone on your shift wants to check which shifts they’re working next week, from their phone.",
+        "answers": [
+          "HR Booking",
+          "eSměny",
+          "Škoda Space news"
+        ],
+        "correct": 1,
+        "why": "eSměny shows work schedules on mobile, so people don’t need to ask you each time."
+      },
+      {
+        "q": "A team member has a complex personal situation that needs an HR specialist in person.",
+        "answers": [
+          "Paste the details into ŠkoPilot",
+          "Book an appointment through HR Booking in Škoda Space",
+          "Post it in the team chat"
+        ],
+        "correct": 1,
+        "why": "Sensitive matters belong with a person. HR Booking gets them a proper appointment, and personal details stay out of AI tools."
+      },
+      {
+        "q": "You want to draft a clear announcement about a new shift pattern and improve the wording.",
+        "answers": [
+          "ŠkoPilot Pro",
+          "eVýplatnice",
+          "KOMPAS"
+        ],
+        "correct": 0,
+        "why": "ŠkoPilot Pro is the generative-AI platform for working with content. Review the draft before you send it."
       }
     ]
   },
@@ -219,132 +299,52 @@ export const coreLessons = [
     ]
   },
   {
-    "id": "digital-tools",
-    "title": "Digital tools + AI",
-    "category": "operations",
+    "id": "onboard-new-hire",
+    "title": "Onboard a new hire",
+    "category": "people",
     "level": 1,
-    "duration": "8 min",
-    "icon": "bot",
-    "intro": "Knowing where to look saves you and your team hours every week. Three tools cover most of what a new leader needs: Škoda Space for information, ŠkoPilot for quick answers and AI help, and the HR apps for people admin.",
+    "duration": "5 min",
+    "icon": "user-plus",
+    "intro": "A new hire is more than a filled vacancy. Who you bring in, and how you choose them, shapes your team’s performance and atmosphere for a long time.",
     "deck": {
-      "label": "Onboarding · Digital tools + AI",
-      "title": "Your digital toolkit",
-      "lead": "Start in Škoda Space. Ask ŠkoPilot when you don’t know where something lives. Use the HR apps for anything about people, pay and shifts.",
-      "tools": [
+      "label": "Onboarding · New hire",
+      "title": "The value of a new hire for the team",
+      "lead": "It is not just about “filling a vacancy”, but also about the impact on team performance and team atmosphere.",
+      "groups": [
         {
-          "b": "Š",
-          "name": "Škoda Space",
-          "sub": "The intranet and gateway to everything",
-          "about": "The company’s employee portal: news, internal information, documents and links to the applications you use every day. Works on work computers and on mobile, including your own phone or tablet.",
-          "use": [
-            "Read company and plant news to share in your huddles",
-            "Find documents, policies and internal guidelines",
-            "Open your other apps (KOMPAS, eVýplatnice, HR Booking) from one place"
+          "h": "Filling a position",
+          "items": [
+            "Ensures business continuity (without overloading existing team members)",
+            "Maintains the quality of services and products"
           ]
         },
         {
-          "b": "AI",
-          "name": "ŠkoPilot",
-          "sub": "Škoda’s AI assistant, inside Škoda Space",
-          "about": "Ask questions in Czech or English and it finds internal information, contacts, forms, processes and locations, plus everyday info like canteen menus and commuting routes. It replaces the earlier IVA chatbot.",
-          "use": [
-            "<b>ŠkoPilot</b> – quick answers: “Who do I contact about…?”, “Where is the form for…?”",
-            "<b>ŠkoPilot Pro</b> – generative AI for working with content: drafting, summarising, building assistants",
-            "<b>ŠkoPilot Clip</b> – select any text in a Windows app to translate, summarise or rewrite it",
-            "Never paste personal data about team members or confidential information into AI tools beyond what company rules allow, and check AI answers before acting on them"
+          "h": "A new employee can bring",
+          "items": [
+            "New ideas, experience, and an outside-the-box perspective",
+            "The opportunity for more effective workload distribution (relieving senior employees, sharing routine tasks)"
           ]
         },
         {
-          "b": "HR",
-          "name": "HR apps",
-          "sub": "Self-service for people, pay and shifts",
-          "about": "Most HR admin no longer needs a visit or a paper form. Point your team to the right app and they can sort it themselves.",
-          "use": [
-            "<b>KOMPAS</b> – HR self-service: organisation structure and internal jobs, personal and contact details, health-insurance changes, requests for social payments",
-            "<b>eVýplatnice</b> – electronic payslips (sign in faster with a passkey)",
-            "<b>eSměny</b> – view work schedules and shifts on mobile",
-            "<b>HR Booking</b> – book an appointment with HR through Škoda Space when it needs a person"
+          "h": "What happens when the position remains vacant",
+          "items": [
+            "Increased stress, more mistakes, and a poorer team atmosphere",
+            "Risk of further employee turnover caused by overload"
           ]
         }
       ],
-      "reco": "Show each new team member these three tools in their first week. It’s the fastest way to make them independent.",
-      "note": "App names and features follow Škoda’s public employee news. What you can see depends on your role and permissions; your HR or IT team has the latest details."
+      "reco": "Think strategically: “Who does the team really need?” rather than “Who can I hire the fastest?”"
     },
-    "actions": [
-      "Bookmark Škoda Space on your phone and check the news before your daily huddle.",
-      "Try ŠkoPilot this week: ask it for one contact and one form you need.",
-      "Walk each new hire through KOMPAS, eVýplatnice and eSměny in their first days."
-    ],
+    "actions": [],
     "questions": [
       {
-        "q": "A team member asks where they can see their payslip for last month. Where do you send them?",
+        "q": "What criteria should you use during candidate selection?",
         "answers": [
-          "ŠkoPilot Clip",
-          "eVýplatnice",
-          "HR Booking"
+          "Personal sympathy",
+          "Predefined assessment criteria",
+          "General performance during the interview"
         ],
-        "correct": 1,
-        "why": "Payslips are electronic, in eVýplatnice. They can sign in quickly with a passkey."
-      },
-      {
-        "q": "You need the right contact for a facility issue in another hall, but you don’t know who handles it. What’s the fastest option?",
-        "answers": [
-          "Ask ŠkoPilot in Škoda Space",
-          "Open eSměny",
-          "Wait for the next team meeting"
-        ],
-        "correct": 0,
-        "why": "ŠkoPilot is built to find internal contacts, forms, processes and locations, in Czech or English."
-      },
-      {
-        "q": "A long German email arrives from a supplier and you need the gist in Czech before a meeting in 5 minutes.",
-        "answers": [
-          "KOMPAS",
-          "eVýplatnice",
-          "ŠkoPilot Clip: select the text, then translate or summarise"
-        ],
-        "correct": 2,
-        "why": "ŠkoPilot Clip works on selected text across Windows apps: translate, summarise or rewrite in seconds."
-      },
-      {
-        "q": "A new hire moved house and changed health insurance. Where do they update this?",
-        "answers": [
-          "KOMPAS HR self-service",
-          "ŠkoPilot Pro",
-          "eSměny"
-        ],
-        "correct": 0,
-        "why": "KOMPAS handles personal and contact details, health-insurance changes and requests for social payments."
-      },
-      {
-        "q": "Someone on your shift wants to check which shifts they’re working next week, from their phone.",
-        "answers": [
-          "HR Booking",
-          "eSměny",
-          "Škoda Space news"
-        ],
-        "correct": 1,
-        "why": "eSměny shows work schedules on mobile, so people don’t need to ask you each time."
-      },
-      {
-        "q": "A team member has a complex personal situation that needs an HR specialist in person.",
-        "answers": [
-          "Paste the details into ŠkoPilot",
-          "Book an appointment through HR Booking in Škoda Space",
-          "Post it in the team chat"
-        ],
-        "correct": 1,
-        "why": "Sensitive matters belong with a person. HR Booking gets them a proper appointment, and personal details stay out of AI tools."
-      },
-      {
-        "q": "You want to draft a clear announcement about a new shift pattern and improve the wording.",
-        "answers": [
-          "ŠkoPilot Pro",
-          "eVýplatnice",
-          "KOMPAS"
-        ],
-        "correct": 0,
-        "why": "ŠkoPilot Pro is the generative-AI platform for working with content. Review the draft before you send it."
+        "correct": 1
       }
     ]
   },
