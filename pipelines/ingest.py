@@ -1,6 +1,8 @@
 """Build the demo catalogue from synthetic examples."""
 import json
 from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS = [
@@ -13,6 +15,19 @@ LESSONS = [
     ("Close the week", "Decisions", "Ask the team what to keep, change and try. Pick one small experiment and agree how to evaluate it."),
 ]
 if __name__ == "__main__":
+    source = ROOT / "data/raw/Commentary - WS team manual.docx"
+    if source.is_file():
+        with ZipFile(source) as document:
+            body = ElementTree.fromstring(document.read("word/document.xml"))
+        paragraphs = [
+            "".join(node.text or "" for node in paragraph.findall(".//{*}t")).strip()
+            for paragraph in body.findall(".//{*}p")
+        ]
+        heading = next((i for i, line in enumerate(paragraphs)
+                        if line.startswith("Slide 3: Preparing the workshop")), None)
+        if heading is None or heading + 1 >= len(paragraphs) or not paragraphs[heading + 1]:
+            raise ValueError(f"Missing workshop preparation text in {source.name}")
+        LESSONS.append(("Get to know your team: prepare a team manual", "People", paragraphs[heading + 1]))
     output = ROOT / "data/processed/lessons.json"
     output.parent.mkdir(exist_ok=True, parents=True)
     output.write_text(json.dumps(LESSONS, indent=2))

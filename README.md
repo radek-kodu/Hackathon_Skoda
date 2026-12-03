@@ -12,7 +12,9 @@ The app opens as a synthetic guest. No login or password is required. Open the f
 
 ## Implementation
 
-src/app.py renders pages and handles progress. src/style.css controls the layout. make ingest rebuilds data/processed/lessons.json from the seven synthetic lessons in pipelines/ingest.py. The starter runs offline. Slack data integration and multi-user accounts are pending.
+The demo runs offline without an environment file, credentials or model prompts. To reproduce the organizer lesson, place the unchanged English download `Commentary - WS team manual.docx` in `data/raw/`. Run `make ingest` to rebuild `data/processed/lessons.json`. The pipeline reads the “Preparing the workshop” section and adds it to the seven starter lessons; without the download, only the starter lessons appear.
+
+Run `make run` (which also runs ingestion), open **Learn**, and select **Get to know your team: prepare a team manual**. The lesson explains how to prepare questions and invite voluntary sharing. Multi-user accounts are not implemented.
 
 ## Working with Git
 
@@ -36,4 +38,4 @@ Teams may use these resources for inspiration or create their own design. Using 
 
 The last commit before Friday 4 December 2026 at 10:30 counts. Make the repository public or give the organizers access as collaborators. Their GitHub usernames are shared on Slack.
 
-Before submission, clone the repository into an empty folder and follow this README to set up and run the project. Provide the Slack files and local environment values as described above.
+Before submission, clone the repository into an empty folder, supply the organizer download as described above, and follow the setup and launch steps.
