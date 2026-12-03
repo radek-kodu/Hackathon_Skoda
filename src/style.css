@@ -1,0 +1,24 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f7f6f0;color:#192637;font:16px/1.55 system-ui,sans-serif}
+main,nav {max-width:640px;margin:auto;padding:20px}
+main {padding-bottom:104px}
+header {font-weight:800;margin:8px 0 30px}
+em,small {color:#a44936;font-style:normal}
+small {display:block;font-weight:700;letter-spacing:.08em;font-size:.74rem}
+h1,h2 {line-height:1.13;letter-spacing:-.04em}
+h1 {font-size:clamp(2rem,7vw,3rem);margin:.35em 0}
+p,footer {color:#535d64}
+section,article,.row {display:block;background:white;padding:22px;border-radius:18px;margin:16px 0}
+aside {float:right;background:#fce8dd;padding:2px 9px;border-radius:12px;font-size:.8rem}
+progress {display:block;width:100%;margin:12px 0;accent-color:#ba593f}
+article {background:linear-gradient(125deg,#183941,#365762);color:white;padding:30px}
+article small {color:#ffd2bc}
+a {color:inherit}
+.button,button {display:inline-block;background:#fff;border:0;border-radius:25px;padding:10px 18px;font:inherit;font-weight:650;color:#243340;text-decoration:none;cursor:pointer}
+button {background:#21453c;color:white}
+.row {text-decoration:none;font-weight:650;border:1px solid #e6e5dc}
+.row span {float:right}
+footer {font-size:.72rem;margin-top:30px}
+nav {position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:white;border-top:1px solid #ddd;padding:12px 4px}
+nav a {text-decoration:none;padding:6px;color:#51605e}
+nav a[aria-current=page] {color:#9e412c;font-weight:700}

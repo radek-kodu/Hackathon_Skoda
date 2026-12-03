@@ -1,52 +1,18 @@
-# Hackathon project
+# Supervisor Start
 
-> Replace the placeholders and update the commands as the project is built.
+A mobile-first learning prototype for new supervisors. Python 3.9+ and GNU Make are enough. No packages, API keys or sudo required.
 
-## Team & members
+## Launch in Visual Studio Code
 
-- Team: TODO
-- Members: TODO
+Open this folder (the one containing Makefile). Install Microsoft's Python extension. In Terminal → New Terminal run `make setup`. Use Ctrl+Shift+P → Python: Select Interpreter and select `.venv/bin/python`. Run `make run` and open http://127.0.0.1:8000. Stop the server with Ctrl+C. To use the debugger, open src/app.py and choose Python Debugger: Debug Python File.
 
-## Prerequisites
+## Demo
 
-- TODO: List required tools and versions.
+The app opens as a synthetic guest. No login or password is required. Open the featured guide and mark it complete. My path shows progress, retained in the current browser for 30 days. Complete a second lesson to unlock Scala. Toolkit links to three practical guides.
 
-## Setup
+## Implementation
 
-1. Create a repository from the template. The template link is shared on Slack.
-2. Copy `.env.example` to `.env` and fill in the required values.
-   ```sh
-   cp .env.example .env
-   ```
-3. Download the provided files from Slack into `data/raw/`. Keep their names and contents unchanged.
-4. Run `make setup` after the team has implemented the setup target.
-
-Use synthetic or mock data only. Do not use real Skoda or personal data. Keep secrets in `.env`, never in Git. Document every required variable with a dummy value in `.env.example`.
-
-## Run pipeline
-
-```sh
-make ingest
-```
-
-TODO: Explain the inputs and outputs. The pipeline generates `data/processed/`. Do not edit generated data by hand.
-
-## Run app
-
-```sh
-make run
-```
-
-- URL: TODO
-- Test login: TODO. Document reproducible dummy credentials or how to seed them. Do not publish real credentials.
-
-## Architecture
-
-TODO: Describe the main components and data flow. Add diagrams or screenshots in `docs/` if useful.
-
-## Known limitations
-
-- TODO
+src/app.py renders pages and handles progress. src/style.css controls the layout. make ingest rebuilds data/processed/lessons.json from the seven synthetic lessons in pipelines/ingest.py. The starter runs offline. Slack data integration and multi-user accounts are pending.
 
 ## Working with Git
 

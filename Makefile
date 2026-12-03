@@ -1,13 +1,9 @@
 .PHONY: setup ingest run
-
 setup:
-	@echo "TODO: Implement project setup"
-	@exit 1
+	python3 -m venv --without-pip .venv
 
 ingest:
-	@echo "TODO: Implement the data pipeline"
-	@exit 1
+	python3 pipelines/ingest.py
 
-run:
-	@echo "TODO: Implement the app startup"
-	@exit 1
+run: ingest
+	python3 src/app.py
