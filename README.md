@@ -8,13 +8,15 @@ Open this folder (the one containing Makefile). Install Microsoft's Python exten
 
 ## Demo
 
-The app opens as a synthetic guest. No login or password is required. Open the featured guide and mark it complete. My path shows progress, retained in the current browser for 30 days. Complete a second lesson to unlock Scala. Toolkit links to three practical guides.
+Run `cp -n .env.example .env` and `make run`. Open the printed local URL. Choose Explore the guide, try a Quick Check, and open My path. Correct answers count once per lesson in this browser. Three completions unlock Scala. Guest demo only.
+
+## Source documents
+
+Place unchanged Slack downloads in data/raw/. The pipeline can import the workshop preparation paragraph from Commentary - WS team manual.docx. Restart with make run, then choose See all on Home to open the imported lesson. Generated files stay local.
 
 ## Implementation
 
-The demo runs offline without an environment file, credentials or model prompts. To reproduce the organizer lesson, place the unchanged English download `Commentary - WS team manual.docx` in `data/raw/`. Run `make ingest` to rebuild `data/processed/lessons.json`. The pipeline reads the “Preparing the workshop” section and adds it to the seven starter lessons; without the download, only the starter lessons appear.
-
-Run `make run` (which also runs ingestion), open **Learn**, and select **Get to know your team: prepare a team manual**. The lesson explains how to prepare questions and invite voluntary sharing. Multi-user accounts are not implemented.
+Python serves the generated catalogue and local HTML, CSS and JavaScript. The hero uses an alternative factory photograph from Unsplash (photo-1565043589221-1a6fd9ae45c7). The prototype runs without external requests. Toolkit groups without supplied resources show an empty state.
 
 ## Working with Git
 
