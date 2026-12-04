@@ -29,7 +29,7 @@ The Week 1 check-in appears in the app seven days after registration. **Remind m
 
 Place the unchanged Slack download `Commentary - WS team manual.docx` in `data/raw/`. Run `make ingest` to rebuild `data/processed/lessons.json`, or let `make run` rebuild it at startup. Refresh the app, select **See all** on Home, and open **Get to know your team: prepare a team manual**. This additional People lesson counts toward the overall lesson total. The level gates use the nine Canva modules. Keep raw and generated files local.
 
-Place the optional video `Shrnut Dovolen.mp4` in `data/processed/` to play it in **Vacation approvals**. The written lesson and Quick Check are available with or without the video.
+The repository includes `data/processed/Shrnut Dovolen.mp4`. Play it in **Vacation approvals** or use the written lesson and Quick Check.
 
 ## Implementation
 
