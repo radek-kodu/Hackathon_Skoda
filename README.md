@@ -48,6 +48,18 @@ Teams may use these resources for inspiration or create their own design. Using 
   - Emerald Green: `#0E3A2F`
   - Electric Green: `#78FAAE`
 
+
+## How to Use the app
+- Register with your name, email, password, and state whether the user is new to Skoda or not. More experienced supervisors skip level 1, while those who are completely new to Skoda start from the beginning.
+- Once registered, use the log-in page to access your personalized path.
+- Open the learning modules, go through the material, and answer the quizzes.
+- For every level, you must finish a specific number of learning modules. Finishing a module provides rewards.
+- The Contacts tab allows you to access the contact details of your team and people from other departments.
+- The Toolkit tab allows you to access available information that you may need. It brings you directly to the source, e.g., company website, Skoda space, and other relevant documentation.
+- A Weekly Checkup allows the user to reflect on their journey in their first 90 days.
+- Rewards are provided once the new leader finishes their journey. The lessons and resources continue to be available after finishing the learning path.
+
+
 ## Submission
 
 The last commit before Friday 4 December 2026 at 10:30 counts. Make the repository public or give the organizers access as collaborators. Their GitHub usernames are shared on Slack.
