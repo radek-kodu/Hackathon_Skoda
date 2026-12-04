@@ -11,6 +11,7 @@ This checklist covers the [newer Canva prototype](https://puffin-8chlw7.my.canva
 | Registration name, team, email, password and Yes/No selector | Create a synthetic account and show the expected starting level. | Registered two accounts with different teams and starting levels. The greeting and account card used the correct profile. The stored credential was a salted verifier. |
 | Canva Sheet registration payload | Send name, email, team, starting point and timestamp when a sheet is connected. | A browser stub received the five fields. Live sheet delivery is unverified. Passwords and verifiers were absent from the payload. |
 | Header avatar, account card and Sign out | Open the profile and return to login on sign-out. | Both navigation routes showed the account. Signing out cleared the session. Switching profiles restored separate lesson counts, badge state and voucher access. |
+| Weekly check-in | Open after seven days. Require a mood and offer optional support choices and a note, plus dismissal and a 24-hour reminder. | Checked the timing, choices, reminder, dismissal and local submission in Chrome. The pop-up fit at desktop, 390px and 320px widths. |
 
 ## Home, progress and My path
 
@@ -31,6 +32,7 @@ This checklist covers the [newer Canva prototype](https://puffin-8chlw7.my.canva
 | All topics, People, Operations and Compliance | Filter while preserving level order. | Matched the exact expected lists of 9, 3, 4 and 2 lessons. Digital tools + AI was Fabia, and Onboard a new hire was Scala. |
 | Nine lesson rows and Back | Show each lesson’s own content, gate locked rows and return to the entry page. | Opened all nine distinct lessons from All topics and their matching filters. Back retained the filter and returned to Home or the profile when opened there. |
 | Quick Check answers | Allow retries and count each completed lesson once. | Clicked all 81 choices across the four single-question and four multi-question lessons. Verified that wrong answers added zero, repeated correct answers still counted once, and progress survived reload. |
+| Vacation approvals video | Play the optional MP4 above the written lesson and allow seeking. | Played, sought, and paused the 2:34 video in Chrome at desktop and phone widths. A temporary copy without the MP4 showed the fallback message and retained the text and Quick Check. |
 | Continue learning, View my path and See my rewards | Open the next available module, the path, or the finished journey’s rewards. | Followed the ordered sequence through all five levels. The next level became available after every module in its predecessor was completed. |
 | Cross-team scavenger hunt | Toggle five tasks and save each notes field. | Clicked all five task controls, entered notes in every field and reopened the lesson to verify its saved 5 / 5 state and notes. |
 | Conflict checklist | Toggle eight items and persist the count. | Clicked every item, unchecked one, refreshed at 7 / 8 and restored 8 / 8. |

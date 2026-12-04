@@ -214,6 +214,9 @@ mark { background: #fbe9df; color: inherit; border-radius: 3px; }
 
 .detail-banner { display: grid; place-items: center; height: 119px; margin: 18px 0; border-radius: 18px; background: var(--mint); color: #326a51; }
 .detail-banner .icon { width: 46px; height: 46px; stroke-width: 1.3; }
+.lesson-video { margin: 18px 0; }
+.lesson-video h3 { font-size: .9375rem; margin-bottom: 8px; }
+.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--ink); }
 .lesson-intro { font-size: .9375rem; line-height: 1.55; }
 .action-list { margin: 12px 0 23px; }
 .action-list li { display: flex; gap: 9px; margin: 10px 0; font-size: .875rem; }
@@ -328,12 +331,46 @@ mark { background: #fbe9df; color: inherit; border-radius: 3px; }
 .up-next h3 { margin: 5px 0; }
 .up-next .browse { margin: 9px 6px 0 0; }
 
-#celebration { position: fixed; inset: auto; transform: translate(-50%, -50%); width: min(327px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-align: center; }
+#celebration { position: fixed; inset: auto; top: var(--phone-center); transform: translate(-50%, -50%); width: min(327px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-align: center; }
 #celebration::backdrop { background: #17243b65; }
 #celebration .reward-medal { width: 58px; margin: 0 auto 10px; border-radius: 17px; }
 #celebration .reward-medal .icon { width: 40px; height: 40px; }
 #celebration .voucher { margin-top: 12px; }
 #celebration form { margin-top: 12px; }
+
+#weekly-check-in {
+  position: fixed;
+  inset: auto;
+  bottom: var(--phone-bottom);
+  transform: translateX(-50%);
+  width: min(354px, calc(100vw - 20px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  color: var(--ink);
+  overflow: auto;
+}
+#weekly-check-in::backdrop { background: #17243b85; }
+#check-in-title { margin: 5px 30px 4px 0; font-size: 1.3125rem; overflow-wrap: anywhere; }
+#check-in-intro { font-size: .75rem; }
+.check-in-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: #f0f2ef; color: var(--muted); }
+.check-in-form { display: grid; gap: 13px; margin-top: 13px; font-size: .8125rem; }
+.check-in-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.check-in-form legend, .check-in-notes { font-weight: 800; }
+.check-in-form legend span, .check-in-notes > span { color: var(--muted); font-size: .75rem; font-weight: 400; }
+.check-in-moods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.check-in-mood, .check-in-support label { cursor: pointer; border: 1px solid #dfe5df; border-radius: 10px; font-weight: 700; }
+.check-in-mood { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 60px; padding: 5px 1px; background: #f8faf8; text-align: center; font-size: .625rem; line-height: 1.15; }
+.check-in-mood .icon { width: 23px; height: 23px; color: var(--muted); }
+.check-in-support { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.check-in-support label { padding: 4px 7px; background: white; color: var(--muted); font-size: .6875rem; }
+.check-in-mood:has(input:checked), .check-in-support label:has(input:checked) { background: var(--mint); border-color: var(--green); color: var(--green); }
+.check-in-mood:has(input:focus-visible), .check-in-support label:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.check-in-notes textarea { display: block; width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #dfe5df; border-radius: 10px; background: #f8faf8; font: 400 .875rem/1.5 "DM Sans", system-ui, sans-serif; resize: vertical; }
+.check-in-privacy { color: var(--muted); font-size: .75rem; }
+.check-in-form .auth-submit:disabled { cursor: default; }
+.check-in-reminder { justify-self: center; margin-top: -7px; padding: 4px; border: 0; background: transparent; color: var(--muted); font-weight: 800; text-decoration: underline; }
 @media (max-width: 850px) {
   #auth { padding-top: max(27px, env(safe-area-inset-top)); }
 }

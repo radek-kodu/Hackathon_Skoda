@@ -14,9 +14,13 @@ On Home, select **Start your journey**, or open the learning library from **See 
 
 A Quick Check counts once per lesson after all questions have been answered correctly. The scavenger hunt counts when all five tasks are checked. Progress, checklist selections, notes, badges and the voucher are stored per account in this browser. Guest progress from the earlier demo remains separate from the new profiles.
 
+The Week 1 check-in appears in the app seven days after registration. **Remind me tomorrow** defers it for 24 hours. Closing the pop-up without answering dismisses it for the current visit. Submitted answers stay in this browser with the demo account. Add later check-ins in week order in `src/check-in.js`.
+
 ## Source documents
 
 Place the unchanged Slack download `Commentary - WS team manual.docx` in `data/raw/`. Run `make ingest` to rebuild `data/processed/lessons.json`, or let `make run` rebuild it at startup. Refresh the app, select **See all** on Home, and open **Get to know your team: prepare a team manual**. This additional People lesson counts toward the overall lesson total. The level gates use the nine Canva modules. Keep raw and generated files local.
+
+Place the optional video `Shrnut Dovolen.mp4` in `data/processed/` to play it in **Vacation approvals**. The written lesson and Quick Check are available with or without the video.
 
 ## Implementation
 

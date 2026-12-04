@@ -1,5 +1,6 @@
 import { coreLessons, toolkitResources } from "./content.js";
 import { bindAccounts, restoreAccount, showLogin, signOut } from "./accounts.js";
+import { createWeeklyCheckIn } from "./check-in.js";
 
 const view = document.querySelector("#view");
 const auth = document.querySelector("#auth");
@@ -68,6 +69,10 @@ const categoryName = id => categories.find(category => category.id === id).title
 const levelLabel = index => `${levels[index].name} · Level ${index + 1}`;
 const huntTaskKey = index => "hunt.task." + index;
 const accountStorageKey = key => `supervisor.user.${encodeURIComponent(account.email)}.${key}`;
+const weeklyCheckIn = createWeeklyCheckIn({
+  readValue, saveValue, icon, positionDialog: positionPhoneDialog,
+  notify: message => showToast("circle-check", message),
+});
 
 function isComplete(lesson) {
   if (lesson.hunt) return lesson.hunt.every((_, index) => readValue(huntTaskKey(index), false));
@@ -315,22 +320,23 @@ function garage(state) {
   </section>`;
 }
 
-function positionCelebration() {
+function positionPhoneDialog(dialog) {
   const phone = document.querySelector(".phone").getBoundingClientRect();
-  celebration.style.left = `${phone.left + phone.width / 2}px`;
-  celebration.style.top = `${phone.top + phone.height / 2}px`;
+  dialog.style.left = `${phone.left + phone.width / 2}px`;
+  dialog.style.setProperty("--phone-center", `${phone.top + phone.height / 2}px`);
+  dialog.style.setProperty("--phone-bottom", `${Math.max(0, innerHeight - phone.bottom) + 10}px`);
 }
 
 function openCelebration(reward, markup) {
   celebration.dataset.owner = account.email;
   celebration.dataset.reward = reward;
   celebration.innerHTML = markup;
-  positionCelebration();
+  positionPhoneDialog(celebration);
   celebration.showModal();
 }
 
 function showCelebration(state) {
-  if (!account || celebration.open) return;
+  if (!account || document.querySelector("dialog[open]")) return;
   if (state.start > 0 && !readValue("celebrated.fabia-credit", false)) {
     openCelebration("fabia-credit", `<h2 id="celebration-title">Level-1 already completed. Keep going!</h2>
       <form method="dialog"><button class="auth-submit" autofocus>OK</button></form>`);
@@ -354,11 +360,15 @@ celebration.addEventListener("close", () => {
   if (!account || account.email !== celebration.dataset.owner) return;
   saveValue("celebrated." + celebration.dataset.reward, true);
   showCelebration(progress());
+  weeklyCheckIn.update();
 });
 celebration.addEventListener("click", event => {
   if (event.target.closest(".facility-link")) celebration.close();
 });
-window.addEventListener("resize", () => { if (celebration.open) positionCelebration(); });
+window.addEventListener("resize", () => {
+  const dialog = document.querySelector(".phone dialog[open]");
+  if (dialog) positionPhoneDialog(dialog);
+});
 
 function highlight(text, query) {
   const start = query ? text.toLowerCase().indexOf(query) : -1;
@@ -629,9 +639,18 @@ function refreshLessonProgress() {
 function showLesson(lesson, from) {
   const duration = lesson.hunt ? lesson.duration : lesson.duration + " read";
   const label = lesson.level === undefined ? "Practical guide" : `Level ${lesson.level + 1} · ${levels[lesson.level].name} module`;
+  const media = lesson.id === "vacation-approvals"
+    ? `<section class="lesson-video" aria-labelledby="vacation-video-title">
+        <h3 id="vacation-video-title">Watch the vacation approvals summary</h3>
+        <video controls playsinline preload="metadata" src="media/vacation-approvals.mp4" aria-labelledby="vacation-video-title">
+          You can read the lesson below.
+        </video>
+        <p class="subtext video-unavailable" role="status" hidden>The video is unavailable. You can read the lesson below.</p>
+      </section>`
+    : `<div class="detail-banner" data-topic="${lesson.category}">${icon(lesson.icon)}</div>`;
   view.innerHTML = backLink(from, "Back to learning") +
     heading(categoryName(lesson.category), escapeText(lesson.title), `${duration} · ${label}`) + `
-    <div class="detail-banner" data-topic="${lesson.category}">${icon(lesson.icon)}</div>
+    ${media}
     <p class="subtext lesson-intro">${escapeText(lesson.intro)}</p>
     ${lessonDeck(lesson.deck)}
     ${checklistMarkup(lesson.checklist)}
@@ -639,6 +658,14 @@ function showLesson(lesson, from) {
       <ul class="action-list">${lesson.actions.map(action => `<li>${icon("circle-check")}<span>${textWithEmphasis(action)}</span></li>`).join("")}</ul></section>` : ""}
     ${lesson.hunt ? huntMarkup(lesson) : quizMarkup(lesson)}
     <div id="lesson-next" data-current-lesson="${lesson.id}" data-origin="${from}">${upNext(lesson, from, progress())}</div>`;
+  const videoSection = view.querySelector(".lesson-video");
+  if (videoSection) {
+    const player = videoSection.querySelector("video");
+    player.addEventListener("error", () => {
+      player.hidden = true;
+      videoSection.querySelector(".video-unavailable").hidden = false;
+    }, { once: true });
+  }
   if (lesson.hunt) bindHunt();
   else bindQuiz(lesson);
   if (lesson.checklist) bindChecklist(lesson);
@@ -727,6 +754,7 @@ function render(focus = true) {
   }
   lastRoute = route;
   showCelebration(state);
+  weeklyCheckIn.update();
 }
 
 view.addEventListener("click", event => {
@@ -799,6 +827,7 @@ async function loadTeamManual() {
 
 function setAccount(profile, goHome = true) {
   account = profile;
+  weeklyCheckIn.setAccount(profile);
   if (celebration.open) {
     delete celebration.dataset.owner;
     celebration.close();
