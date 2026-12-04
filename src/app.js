@@ -238,7 +238,7 @@ function showProgress(state) {
       </article>`).join("")}</div>`;
 }
 
-function showPath(route, state) {
+function showPath(state) {
   view.innerHTML = heading("Made for your starting point", "There’s more than<br>one way to begin.",
     "Use the topics in the order that fits your experience. Everyone benefits from a shared foundation.") +
     leadershipCard("Five reminders to carry with you at every level.") + `
@@ -256,7 +256,7 @@ function showPath(route, state) {
             <span class="level-chev">${icon("chevron-down")}</span>
           </button>
           <div class="level-modules" id="level-${index}" ${open ? "" : "hidden"}>
-            ${levelModules[index].map(lesson => lessonRow(lesson, route, state, { showLevel: false, module: true })).join("")}
+            ${levelModules[index].map(lesson => lessonRow(lesson, "path", state, { showLevel: false, module: true })).join("")}
           </div>
         </li>`;
       }).join("")}</ul>
@@ -268,8 +268,26 @@ function showPath(route, state) {
         <small class="card-note">${escapeText(account.email)} · ${escapeText(account.team)} ·
           ${state.start ? "Experienced at Škoda, starts at Level 2" : "New to Škoda"}</small></div>
       <button class="pill" id="sign-out" type="button">Sign out</button>
+    </section>`;
+}
+
+function showProfile(state) {
+  const startingPoint = state.start ? "Experienced at Škoda" : "New to Škoda";
+  view.innerHTML = `<h2>Your profile</h2>
+    <section class="card profile-card" aria-labelledby="profile-name">
+      <div class="profile-identity">
+        <span class="profile-avatar">${icon("user-round")}</span>
+        <h3 id="profile-name">${escapeText(account.name)}</h3>
+      </div>
+      <dl class="profile-details">
+        <div><dt>Company email</dt><dd>${escapeText(account.email)}</dd></div>
+        <div><dt>Team</dt><dd>${escapeText(account.team)}</dd></div>
+        <div><dt>Starting point</dt><dd>${startingPoint} · ${levels[state.start].name}</dd></div>
+        <div><dt>Current level</dt><dd>${levelLabel(state.current)}</dd></div>
+      </dl>
+      <button class="auth-submit" id="sign-out" type="button">Sign out</button>
     </section>
-    ${route === "profile" ? '<p class="profile-foot">the rubber duck has approved this message</p>' : ""}`;
+    <p class="profile-foot">the rubber duck has approved this message</p>`;
 }
 
 function referenceCard([name, title, description]) {
@@ -721,8 +739,10 @@ function render(focus = true) {
     showLesson(lesson, backRoute(query));
   } else if (page === "learn") {
     showCatalogue(readCategory(decode(item)), state);
-  } else if (page === "path" || page === "profile") {
-    showPath(page, state);
+  } else if (page === "path") {
+    showPath(state);
+  } else if (page === "profile") {
+    showProfile(state);
   } else if (page === "contacts") {
     showContacts();
   } else if (page === "toolkit") {
@@ -735,8 +755,7 @@ function render(focus = true) {
 
   view.dataset.page = page;
   nav.querySelectorAll("a").forEach(link => {
-    const selected = page === "profile" ? "path" : page;
-    if (link.hash === "#" + selected) link.setAttribute("aria-current", "page");
+    if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
   if (page === "profile") avatar.setAttribute("aria-current", "page");

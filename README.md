@@ -17,6 +17,8 @@ Run `make run` and open the printed local URL. On the login screen, select **Use
 
 Select **Log in**. The first login creates the fictional **Alex Demo** profile at Fabia on this device. Progress is kept in the current browser.
 
+Select the profile icon in the top-right corner to view your account information or sign out.
+
 To test registration, select **Register** and enter a different fictional `@example.test` email. Choose **No** to test the Scala starting point and the one-time “Level-1 already completed. Keep going!” pop-up.
 
 On Home, select **Start your journey**, or open the learning library from **See all**. For new starters, complete the 90-day guide, Digital tools + AI, and the one-on-one lesson to unlock Scala. Finish all modules in each level to unlock the next one and add a badge to **Your garage**. The **Up next** card leads to the next available module. The final reward is a 100-point demo voucher and a shortcut to the Facility head card.

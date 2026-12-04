@@ -327,6 +327,16 @@ mark { background: #fbe9df; color: inherit; border-radius: 3px; }
 .account-card { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
 .account-card small { display: block; overflow-wrap: anywhere; }
 .account-card .pill { border: 1px solid var(--line); flex: none; color: var(--green); }
+.avatar[aria-current="page"] { box-shadow: 0 0 0 2px var(--green); }
+.profile-card { margin-top: 16px; }
+.profile-identity { display: flex; align-items: center; gap: 12px; }
+.profile-identity h3 { font-size: 1.125rem; overflow-wrap: anywhere; }
+.profile-avatar { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--mint); color: var(--green); }
+.profile-avatar .icon { width: 22px; height: 22px; }
+.profile-details { margin: 15px 0; }
+.profile-details div { padding: 9px 0; border-top: 1px solid var(--line); }
+.profile-details dt { color: var(--muted); font-size: .75rem; font-weight: 700; }
+.profile-details dd { margin: 2px 0 0; font-size: .875rem; overflow-wrap: anywhere; }
 .up-next { background: #edf5ed; border-color: #d6e7d8; margin-top: 16px; }
 .up-next h3 { margin: 5px 0; }
 .up-next .browse { margin: 9px 6px 0 0; }
