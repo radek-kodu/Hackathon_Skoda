@@ -1,4 +1,4 @@
-# Supervisor Start
+# New Leader
 
 A mobile-first learning prototype for new supervisors. Python 3.9+ and GNU Make are enough. No packages, API keys or sudo required.
 
