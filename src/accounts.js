@@ -2,6 +2,10 @@ const accountPrefix = "supervisor.account.";
 const sessionKey = "supervisor.session";
 const accountKey = email => accountPrefix + email;
 const demoEmail = /^[^@\s]+@example\.test$/;
+const demoProfile = {
+  name: "Alex Demo", email: "supervisor.demo@example.test", team: "Assembly Demo Team", newToSkoda: "yes",
+};
+const demoPassword = "demo-pass-123";
 const auth = document.querySelector("#auth");
 let submitting = false;
 
@@ -36,6 +40,30 @@ async function verifier(password, salt) {
     name: "PBKDF2", salt: codec.encode(salt), iterations: 600_000, hash: "SHA-256",
   }, key, 256);
   return hex(new Uint8Array(bits));
+}
+
+async function createLocalAccount(details, password) {
+  if (getAccount(details.email)) return null;
+  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const hash = await verifier(password, salt);
+  if (getAccount(details.email)) return null;
+
+  const profile = { ...details, registeredAt: new Date().toISOString() };
+  const account = { profile, credential: { salt, hash } };
+  localStorage.setItem(accountKey(profile.email), JSON.stringify(account));
+  return account;
+}
+
+async function authenticate(email, password) {
+  let account = getAccount(email);
+  if (!account && email === demoProfile.email && password === demoPassword) {
+    const created = await createLocalAccount(demoProfile, password);
+    if (created) return created;
+    account = getAccount(email);
+  }
+  if (!account) return null;
+  const hash = await verifier(password, account.credential.salt);
+  return hash === account.credential.hash ? account : null;
 }
 
 async function recordInCanva(profile) {
@@ -92,7 +120,6 @@ async function submit(form, onEnter) {
   button.disabled = true;
   submitting = true;
   try {
-    const account = getAccount(email);
     if (registering) {
       const name = String(values.get("name")).trim();
       const team = String(values.get("team")).trim();
@@ -101,21 +128,23 @@ async function submit(form, onEnter) {
         error.textContent = "Enter a name, team, starting point and a password with at least eight characters.";
         return;
       }
-      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-      const hash = await verifier(password, salt);
-      if (account || getAccount(email)) {
+      if (email === demoProfile.email) {
+        error.textContent = "This email is reserved for the demo account. Log in to use it.";
+        return;
+      }
+      const account = await createLocalAccount({ name, email, team, newToSkoda }, password);
+      if (!account) {
         error.textContent = "This email is already registered on this device. Log in instead.";
         return;
       }
-      const profile = { name, email, team, newToSkoda, registeredAt: new Date().toISOString() };
-      localStorage.setItem(accountKey(email), JSON.stringify({ profile, credential: { salt, hash } }));
       localStorage.setItem(sessionKey, email);
-      recordInCanva(profile);
+      recordInCanva(account.profile);
       form.reset();
       updateStartingLevel(form);
-      await onEnter(profile);
+      await onEnter(account.profile);
     } else {
-      if (!account || account.credential.hash !== await verifier(password, account.credential.salt)) {
+      const account = await authenticate(email, password);
+      if (!account) {
         error.textContent = "The email or password doesn’t match an account on this device.";
         return;
       }
@@ -133,8 +162,17 @@ async function submit(form, onEnter) {
 
 export function bindAccounts(onEnter) {
   auth.addEventListener("click", event => {
+    if (submitting) return;
+    if (event.target.closest("[data-demo-login]")) {
+      const login = auth.querySelector("#login-form");
+      login.elements.email.value = demoProfile.email;
+      login.elements.password.value = demoPassword;
+      login.querySelector(".auth-error").textContent = "";
+      login.querySelector('[type="submit"]').focus();
+      return;
+    }
     const button = event.target.closest("[data-auth-mode]");
-    if (button && !submitting) {
+    if (button) {
       showMode(button.dataset.authMode);
       auth.querySelector("form:not([hidden]) input").focus();
     }

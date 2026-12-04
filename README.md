@@ -8,7 +8,16 @@ Open this folder (the one containing Makefile). Install Microsoft's Python exten
 
 ## Demo
 
-Run `make run` and open the printed local URL. Select **Register** and enter **Alex Demo**, **alex@example.test**, **demo-pass-123**, **Assembly Demo Team**, and **Yes**. After signing out from **My path**, use the same test email and password to log in. Register a second fictional account with **No** to test the Scala starting point and the one-time “Level-1 already completed. Keep going!” pop-up.
+### Example login
+
+Run `make run` and open the printed local URL. On the login screen, select **Use demo credentials** or enter the email and password below.
+
+- **Email** `supervisor.demo@example.test`
+- **Password** `demo-pass-123`
+
+Select **Log in**. The first login creates the fictional **Alex Demo** profile at Fabia on this device. Progress is kept in the current browser.
+
+To test registration, select **Register** and enter a different fictional `@example.test` email. Choose **No** to test the Scala starting point and the one-time “Level-1 already completed. Keep going!” pop-up.
 
 On Home, select **Start your journey**, or open the learning library from **See all**. For new starters, complete the 90-day guide, Digital tools + AI, and the one-on-one lesson to unlock Scala. Finish all modules in each level to unlock the next one and add a badge to **Your garage**. The **Up next** card leads to the next available module. The final reward is a 100-point demo voucher and a shortcut to the Facility head card.
 
