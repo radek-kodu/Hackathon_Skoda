@@ -262,13 +262,7 @@ function showPath(state) {
       }).join("")}</ul>
     </section>
     ${garage(state)}
-    <a class="pill browse" href="#learn">Browse learning ${icon("arrow-right")}</a>
-    <section class="card account-card" aria-label="Your account">
-      <div><h3>${escapeText(account.name)}</h3>
-        <small class="card-note">${escapeText(account.email)} · ${escapeText(account.team)} ·
-          ${state.start ? "Experienced at Škoda, starts at Level 2" : "New to Škoda"}</small></div>
-      <button class="pill" id="sign-out" type="button">Sign out</button>
-    </section>`;
+    <a class="pill browse" href="#learn">Browse learning ${icon("arrow-right")}</a>`;
 }
 
 function showProfile(state) {

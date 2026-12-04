@@ -10,7 +10,7 @@ This checklist covers the [newer Canva prototype](https://puffin-8chlw7.my.canva
 | Company email and password | Open a registered account. Show an error for an incorrect password or unknown account. | Successful login restored the right profile. Error tests kept the form open. |
 | Registration name, team, email, password and Yes/No selector | Create a synthetic account and show the expected starting level. | Registered two accounts with different teams and starting levels. The greeting and account card used the correct profile. The stored credential was a salted verifier. |
 | Canva Sheet registration payload | Send name, email, team, starting point and timestamp when a sheet is connected. | A browser stub received the five fields. Live sheet delivery is unverified. Passwords and verifiers were absent from the payload. |
-| Header avatar, Profile and Sign out | Open a dedicated Profile with the signed-in user’s details and return to login on sign-out. | Verified the name, email, team, starting point and current level on desktop and at 320px. Signing out cleared the session and hid the account details. |
+| Header avatar, Profile and Sign out | Open a dedicated Profile with the signed-in user’s details and return to login on sign-out. | Verified the name, email, team, starting point and current level on desktop and at 320px. Profile is the only screen with Sign out. |
 | Weekly check-in | Open after seven days. Require a mood and offer optional support choices and a note, plus dismissal and a 24-hour reminder. | Checked the timing, choices, reminder, dismissal and local submission in Chrome. The pop-up fit at desktop, 390px and 320px widths. |
 
 ## Home, progress and My path

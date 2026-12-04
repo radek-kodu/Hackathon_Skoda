@@ -304,7 +304,7 @@ mark { background: #fbe9df; color: inherit; border-radius: 3px; }
 .journey-action { margin-top: 13px; }
 .journey-action.done { background: var(--mint); color: var(--green); text-align: center; }
 .journey-action.done .icon { width: 22px; height: 22px; }
-.garage, .account-card { margin-top: 15px; }
+.garage { margin-top: 15px; }
 .garage-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 11px 0; }
 .reward-button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 0 1px; border: 0; border-radius: 9px; background: transparent; text-align: center; }
 .reward-button strong, .reward-button small { display: block; font-size: .625rem; line-height: 1.17; }
@@ -324,9 +324,6 @@ mark { background: #fbe9df; color: inherit; border-radius: 3px; }
 .voucher small { color: #d6ebde; font-size: .6875rem; }
 .voucher code { font-size: 1rem; letter-spacing: .07em; font-weight: 700; white-space: nowrap; }
 .voucher-gift { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: .8125rem; color: var(--green); text-align: left; }
-.account-card { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
-.account-card small { display: block; overflow-wrap: anywhere; }
-.account-card .pill { border: 1px solid var(--line); flex: none; color: var(--green); }
 .avatar[aria-current="page"] { box-shadow: 0 0 0 2px var(--green); }
 .profile-card { margin-top: 16px; }
 .profile-identity { display: flex; align-items: center; gap: 12px; }
